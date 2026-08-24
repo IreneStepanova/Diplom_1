@@ -1,4 +1,4 @@
-from unittest.mock import Mock
+from unittest.mock import Mock, call
 
 import pytest
 
@@ -98,8 +98,10 @@ def test_get_price_returns_double_bun_price_plus_ingredients(
 
     assert result == expected_price
     bun_mock.get_price.assert_called_once_with()
-    for ingredient in ingredients:
-        ingredient.get_price.assert_called_once_with()
+    ingredient_price_calls = [
+        ingredient.get_price.call_args_list for ingredient in ingredients
+    ]
+    assert ingredient_price_calls == [[call()] for _ in ingredients]
 
 
 def test_get_receipt_returns_formatted_burger_description(burger, bun_mock):
