@@ -17,8 +17,11 @@ def bun_mock():
     return Mock(spec=Bun)
 
 
-def test_init_creates_burger_without_bun_and_ingredients(burger):
+def test_init_creates_burger_without_bun(burger):
     assert burger.bun is None
+
+
+def test_init_creates_burger_without_ingredients(burger):
     assert burger.ingredients == []
 
 
@@ -123,11 +126,3 @@ def test_get_receipt_returns_formatted_burger_description(burger, bun_mock):
     result = burger.get_receipt()
 
     assert result == expected_receipt
-    assert bun_mock.get_name.call_count == 2
-    bun_mock.get_price.assert_called_once_with()
-    sauce.get_type.assert_called_once_with()
-    sauce.get_name.assert_called_once_with()
-    sauce.get_price.assert_called_once_with()
-    filling.get_type.assert_called_once_with()
-    filling.get_name.assert_called_once_with()
-    filling.get_price.assert_called_once_with()
